@@ -1,4 +1,4 @@
-
+#include <JuceHeader.h>
 YYAudioProcessorEditor::YYAudioProcessorEditor(YYAudioProcessor& p)
     : AudioProcessorEditor(&p), processor(p)
 {
