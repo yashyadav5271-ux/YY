@@ -2,24 +2,26 @@ name: Build VST3
 
 on:
   push:
-    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-    - uses: actions/checkout@v4
-      with:
-        submodules: recursive
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
-    - name: Configure CMake
-    run: cmake -B build -S .
-    - name: Build
-      run: cmake --build build --config Release
+      - name: Configure CMake
+        run: cmake -S . -B build -A x64
 
-    - name: Upload Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: VST3-Plugin
-        path: build/**/Release/*.vst3
+      - name: Build Release
+        run: cmake --build build --config Release
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VST3-Plugin
+          path: build/**/*.vst3
